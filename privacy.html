@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Selah</title>
+<meta name="theme-color" content="#FBF5E6">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top scrolled">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Selah home">
+      <img class="icon" src="assets/icon-192.png" alt="">
+      <img class="word" src="assets/wordmark.png" alt="Selah.">
+    </a>
+    <a class="cta-sm" href="index.html#join">Early access</a>
+  </div>
+</header>
+
+<main class="doc">
+  <h1>Privacy</h1>
+  <p>This page explains what happens to the details you give when you join Selah early access on this website. It covers this website only. The Selah app will have its own privacy policy when it launches.</p>
+
+  <h2>What I collect</h2>
+  <ul>
+    <li>Your name and email address.</li>
+    <li>The book order you read (Catholic, Protestant or not sure).</li>
+    <li>Whether you&rsquo;d like to test early builds, and where you heard about Selah, if you tell me.</li>
+    <li>The date and time you signed up.</li>
+  </ul>
+
+  <h2>Why</h2>
+  <p>To tell you when Selah launches, to send occasional updates about it, and, if you asked to test, to invite your email address to the app&rsquo;s test on Google Play.</p>
+
+  <h2>Where it&rsquo;s kept</h2>
+  <p>Your details are saved in a private Google Sheet in the developer&rsquo;s own Google account. Only the developer can see it. If you join the Play Store test, your email is also added to the test&rsquo;s tester list in Google Play Console.</p>
+
+  <h2>What I don&rsquo;t do</h2>
+  <p>I don&rsquo;t sell your details, share them with advertisers, or use them for anything other than Selah. This website has no ads and no tracking.</p>
+
+  <h2>How long</h2>
+  <p>Until a while after launch, or until you ask to be removed, whichever comes first.</p>
+
+  <h2>Removing your details</h2>
+  <p id="contact">To be removed, or to see what I hold about you, send a message to <a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">@hello.selah.app on Instagram</a> and I&rsquo;ll delete your details.</p>
+
+  <p style="margin-top:40px;font-size:14px;color:var(--soft)">Last updated: 29 November 2026</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a href="index.html">Home</a><a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">Instagram</a></div>
+    <div>&copy; 2026 Selah</div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script>
+  var e=(window.SELAH_CONFIG||{}).CONTACT_EMAIL;
+  if(e){document.getElementById('contact').innerHTML='To be removed, or to see what I hold about you, email <a href="mailto:'+e+'">'+e+'</a> or message <a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">@hello.selah.app on Instagram</a>, and I&rsquo;ll delete your details.';}
+</script>
+</body>
+</html>
