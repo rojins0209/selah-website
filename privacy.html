@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy · Selah</title>
+<title>Privacy Policy &middot; Selah</title>
+<link rel="canonical" href="https://selah.rojins.in/privacy.html">
+<meta name="description" content="Privacy Policy for Selah: Bible App (Android) and the Selah website (selah.rojins.in).">
 <meta name="theme-color" content="#FBF5E6">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,45 +23,151 @@
 </header>
 
 <main class="doc">
-  <h1>Privacy</h1>
-  <p>This page explains what happens to the details you give when you join Selah early access on this website. It covers this website only. The Selah app will have its own privacy policy when it launches.</p>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Canonical URL: <a href="https://selah.rojins.in/privacy.html">https://selah.rojins.in/privacy.html</a> &middot; Last updated: 2 December 2026</p>
 
-  <h2>What I collect</h2>
+  <p>This Privacy Policy explains how <strong>Rojins S Martin</strong> (&ldquo;Selah&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information across two separate surfaces: the <strong>Selah: Bible App</strong> Android application (package ID <code>app.selah</code>) and the <strong>Selah website</strong> (<a href="https://selah.rojins.in/">https://selah.rojins.in/</a>). Pause. Read. Reflect.</p>
+
+  <div class="card-note">
+    <p><strong>At a glance:</strong> Selah: Bible App works offline without user accounts, advertisements, developer-operated backend servers, or analytics. The Selah website collects only the details you choose to submit in the early-access form and uses no cookies, analytics, or advertising trackers.</p>
+  </div>
+
+  <h2>Part 1 &middot; Selah: Bible App (Android)</h2>
+
+  <h3>1.1 Offline architecture &amp; absence of developer servers</h3>
+  <p>Selah: Bible App (<code>app.selah</code>) includes the bundled World English Bible text and does not declare Android&rsquo;s <code>INTERNET</code> permission. The app has no user accounts, no cloud sync operated by the developer, no third-party advertising SDKs, and no developer analytics or crash-reporting telemetry. Data you create in the app is not transmitted to us.</p>
+
+  <h3>1.2 Data stored locally on your device</h3>
   <ul>
-    <li>Your name and email address.</li>
-    <li>The book order you read (Catholic, Protestant or not sure).</li>
-    <li>Whether you&rsquo;d like to test early builds, and where you heard about Selah, if you tell me.</li>
-    <li>The date and time you signed up.</li>
+    <li><strong>Reading positions and preferences:</strong> Your chosen Bible edition (73-book Catholic book order or 66-book Protestant edition), saved reading positions per edition, appearance mode (Light, Dark, AMOLED, System), Chapter Mode font size, gesture and volume-button navigation settings, and Go To book-category preference. Selecting a Bible edition only controls which books and edition text appear in the reader; it is not treated as sensitive personal data or religious identity.</li>
+    <li><strong>Personal Library:</strong> Bookmarks, verse/passage highlights, personal notes, and unfinished note drafts (stored locally in <code>user_data.db</code>).</li>
+    <li><strong>Reading activity and progress:</strong> Estimated reading time, engaged passages, active reading days, and reading history visits (stored locally in <code>reading_activity.db</code> inside Android&rsquo;s no-backup directory).</li>
+    <li><strong>Resolved search references:</strong> When you open a passage from search results and activity-based personalisation is enabled, the app stores the resolved Bible reference anchor and timestamp locally to support on-device personalisation signals. Raw search query wording and personal note contents are excluded from personalisation signals.</li>
+    <li><strong>Explicit interests &amp; activity-based personalisation controls:</strong> Any reading interests you select during onboarding or in <em>Settings &rarr; Personalization</em> are saved locally. In <em>Settings &rarr; Personalization</em>, you can manage <em>Your interests</em>, toggle <em>Activity-based personalization</em> on or off, and use <em>Reset personalization</em>. When activity-based personalisation is turned off, the app stops collecting personalisation-specific behavioral signals and stops using inferred signals without deleting your ordinary reading history, progress, explicit interests, or saved library. Experimental Discover recommendation feeds remain disabled in public release builds.</li>
+    <li><strong>Notification preferences and schedule state:</strong> If you enable reminders, your opt-in status, selected reminder categories, weekdays, preferred time, quiet hours, pause state, lock-screen display preference, and recent delivery ledger are stored locally inside Android&rsquo;s no-backup directory so alarms can be rescheduled across device restarts (using <code>POST_NOTIFICATIONS</code> on Android 13+, <code>RECEIVE_BOOT_COMPLETED</code>, and <code>VIBRATE</code>).</li>
   </ul>
 
-  <h2>Why</h2>
-  <p>To tell you when Selah launches, to send occasional updates about it, and, if you asked to test, to invite your email address to the app&rsquo;s test on Google Play.</p>
+  <h3>1.3 Optional microphone dictation</h3>
+  <p>Inside the note editor on supported Android 12+ devices, tapping the microphone icon requests Android&rsquo;s <code>RECORD_AUDIO</code> permission solely for user-initiated note dictation. Dictation uses Android&rsquo;s on-device speech recognizer (<code>SpeechRecognizer.createOnDeviceSpeechRecognizer</code>) with no network-based fallback inside Selah. Microphone audio is processed by the Android system speech service to return text into your note and is not uploaded or stored by Selah. Denying or revoking microphone permission never prevents Bible reading or manual note typing.</p>
 
-  <h2>Where it&rsquo;s kept</h2>
-  <p>Your details are saved in a private Google Sheet in the developer&rsquo;s own Google account. Only the developer can see it. If you join the Play Store test, your email is also added to the test&rsquo;s tester list in Google Play Console.</p>
+  <h3>1.4 User-initiated sharing &amp; image exports</h3>
+  <p>When you choose to share a verse or passage, Selah hands the selected text or a temporary PNG image card (created in the app&rsquo;s cache and exposed via Android <code>FileProvider</code>) to the Android Sharesheet or an app you select. When you choose to save a verse card to your device, Selah writes a PNG image to <code>Pictures/Selah</code> using Android <code>MediaStore</code> (using <code>WRITE_EXTERNAL_STORAGE</code> only on Android 8&ndash;9 / API &le; 28). Once you share or export content, the receiving app, recipient, or system gallery handles those copies under its own policies.</p>
 
-  <h2>What I don&rsquo;t do</h2>
-  <p>I don&rsquo;t sell your details, share them with advertisers, or use them for anything other than Selah. This website has no ads and no tracking.</p>
+  <h3>1.5 Android platform backups &amp; device transfers</h3>
+  <p>Although Selah operates offline without developer servers, Android system features can copy eligible app data off your device when enabled in your Android settings (such as Android Auto Backup to your personal Google account or cable/wireless device-to-device transfer). These backups and transfers are managed by the Android operating system and your device settings&mdash;they are not operated, accessed, or guaranteed by Selah. Selah configures explicit per-file backup and data-extraction rules (<code>backup_rules.xml</code> and <code>data_extraction_rules.xml</code>):</p>
+  <ul>
+    <li><strong>Included when system backup or device transfer is enabled:</strong> Your bookmarks, highlights, personal notes, note drafts, and reading positions (<code>user_data.db</code>), and your canon, interest, appearance, reading, gesture, and navigator preferences (<code>datastore/</code> preference files).</li>
+    <li><strong>Excluded from cloud backup and device transfer:</strong> The bundled read-only Bible database (<code>bible_content.db</code>, recreated from app assets), reading activity and history (<code>reading_activity.db</code>), personalisation-specific search anchors and exposure/feedback history, notification preferences/schedules/ledgers, Verse Box draw history, and temporary share cache files. Because notification preferences and schedules are excluded, restoring the app on a new device does not carry over prior reminder opt-ins or trigger unauthorized notifications.</li>
+  </ul>
+  <p>Because Android system backups, device transfers, and user-initiated shares exist outside the app&rsquo;s local storage, data can leave your device through those platform or user-directed actions.</p>
 
-  <h2>How long</h2>
-  <p>Until a while after launch, or until you ask to be removed, whichever comes first.</p>
+  <h3>1.6 Controlling or deleting app data</h3>
+  <ul>
+    <li>Delete individual bookmarks, highlights, notes, or drafts from the verse action sheet, Personal Library, or note editor.</li>
+    <li>Clear reading activity, reading history visits, and saved search-result references in <em>You &rarr; Reading History &rarr; Clear reading history</em> (saved bookmarks, highlights, and notes are preserved).</li>
+    <li>Update or clear saved interests, toggle <em>Activity-based personalization</em>, or run <em>Reset personalization</em> in <em>Settings &rarr; Personalization</em>; disable reminders in <em>Settings &rarr; Notifications</em>; or revoke microphone/notification permissions in Android System Settings.</li>
+    <li>Uninstalling Selah removes local app databases and preferences from the device (subject to any Android system backups managed by your device settings or images you previously exported to <code>Pictures/Selah</code>).</li>
+  </ul>
 
-  <h2>Removing your details</h2>
-  <p id="contact">To be removed, or to see what I hold about you, send a message to <a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">@hello.selah.app on Instagram</a> and I&rsquo;ll delete your details.</p>
+  <h2>Part 2 &middot; Selah Website (selah.rojins.in)</h2>
 
-  <p style="margin-top:40px;font-size:14px;color:var(--soft)">Last updated: 29 November 2026</p>
+  <h3>2.1 Information collected through the early-access form</h3>
+  <p>When you submit the early-access signup form on <a href="https://selah.rojins.in/">https://selah.rojins.in/</a>, we collect only the following information:</p>
+  <ul>
+    <li><strong>Name</strong> (required, up to 80 characters).</li>
+    <li><strong>Email address</strong> (required, up to 120 characters).</li>
+    <li><strong>Bible book-order preference</strong> (optional: <em>Catholic (73 books)</em>, <em>Protestant (66 books)</em>, <em>Not sure</em>, or left unselected).</li>
+    <li><strong>Early-build tester opt-in</strong> (optional, unchecked by default: <em>Yes</em> or <em>No</em>).</li>
+    <li><strong>Referral source</strong> (optional: where you heard about Selah).</li>
+    <li><strong>Signup date and time</strong> (recorded by the backend script when your entry is saved).</li>
+  </ul>
+  <p>The website does not collect full page URLs, query parameters, or browser storage identifiers.</p>
+
+  <h3>2.2 Purpose of each website field</h3>
+  <ul>
+    <li><strong>Name &amp; email address:</strong> To send Selah early-access and launch notices, prevent duplicate signups, and&mdash;only if you tick the testing checkbox&mdash;invite your email address to Selah&rsquo;s closed test on Google Play. Existing registrations are never reused for unrelated marketing; any future product communications or newsletters require separate explicit consent.</li>
+    <li><strong>Bible book-order preference:</strong> Used strictly to plan testing coverage across the 73-book Catholic order and 66-book Protestant edition of the World English Bible. It is optional and is never used or interpreted as your religious identity.</li>
+    <li><strong>Early-build tester opt-in:</strong> Used to identify people who chose to receive a Google Play closed-test invitation.</li>
+    <li><strong>Referral source &amp; timestamp:</strong> Used to understand how visitors discovered Selah and when signups were received.</li>
+  </ul>
+
+  <h3>2.3 Cookies, analytics, and local assets</h3>
+  <p>The Selah website sets <strong>no cookies</strong>, uses <strong>no browser storage</strong> (<code>localStorage</code>, <code>sessionStorage</code>, or <code>IndexedDB</code>), runs <strong>no analytics or tracking scripts</strong>, and displays <strong>no advertisements</strong>. Page fonts (<em>Inter</em> and <em>Newsreader</em>) are hosted directly on <code>selah.rojins.in</code> so your browser does not contact external font servers.</p>
+
+  <h3>2.4 Third-party infrastructure &amp; processors</h3>
+  <ul>
+    <li><strong>GitHub Pages (static hosting):</strong> Hosts the website files and serves pages over HTTPS. Like any web host, GitHub&rsquo;s infrastructure automatically receives standard HTTP/TLS connection metadata (such as your IP address and user-agent string) when your browser loads pages.</li>
+    <li><strong>Google Apps Script &amp; Google Sheets:</strong> Form submissions are sent via HTTPS POST to a Google Apps Script endpoint that appends your entry to a private Google Sheet in the developer&rsquo;s Google account.</li>
+    <li><strong>Google Play Console:</strong> If you opt in to early testing, the developer manually adds your email address to the Google Play Console closed-test tester list so Google Play can deliver the test invitation.</li>
+    <li><strong>Instagram:</strong> Links to <code>@hello.selah.app</code> are plain outbound links; no Instagram script or tracker is embedded on this site.</li>
+  </ul>
+
+  <h3>2.5 Security controls</h3>
+  <p>The website uses HTTPS endpoints, performs client-side and server-side validation, suppresses duplicate email entries, strips leading spreadsheet formula characters (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>), uses a script concurrency lock, includes an anti-bot honeypot field, and stores signups in a private Google Sheet accessible only to the developer.</p>
+
+  <h3>2.6 Data retention, deletion &amp; user rights</h3>
+  <p>Signup records are retained only for as long as needed for the specific purpose you chose:</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Purpose</th>
+        <th>Retention Period</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Early-access registration</td>
+        <td>Until 30 days after Selah&rsquo;s actual public launch on Google Play</td>
+      </tr>
+      <tr>
+        <td>Closed-testing registration</td>
+        <td>Until 30 days after closed testing concludes</td>
+      </tr>
+      <tr>
+        <td>Future product communications</td>
+        <td>Requires separate explicit consent (not collected by this form)</td>
+      </tr>
+      <tr>
+        <td>Removal requests</td>
+        <td>Processed manually upon request</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>If you participate in both early access and closed testing, once one purpose ends we retain only the minimum information necessary for the remaining active purpose (for example, clearing closed-testing fields and Play Console tester access when testing concludes while keeping early-access notice details until 30 days after actual public launch, or vice versa).</p>
+  <p>You have the right to request access to, correction of, or deletion of your signup details, or to withdraw from early-access updates or closed testing at any time. Upon request, the developer manually deletes your row(s) from the private Google Sheet and, if you opted into testing, removes your email from the Google Play Console closed-test tester list.</p>
+  <p><strong>Platform-managed retention limitations:</strong> Removing your record from our Google Sheet and Google Play Console tester list deletes the data we directly hold, but platform providers (such as Google Play infrastructure, Google Workspace/Apps Script operational logs, or GitHub Pages HTTP logs) and any backups or exported files managed by your Android device remain subject to those platforms&rsquo; own retention schedules.</p>
+
+  <h2>Part 3 &middot; Contact &amp; Privacy Requests</h2>
+  <p>Data controller: <strong>Rojins S Martin</strong> (Selah).</p>
+  <p id="contact">To ask a privacy question, request a copy of your signup details, or ask for deletion, email <a href="mailto:hello.selah.app@gmail.com">hello.selah.app@gmail.com</a> or message <a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">@hello.selah.app on Instagram</a>.</p>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><a href="index.html">Home</a><a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><a href="index.html">Home</a><a href="mailto:hello.selah.app@gmail.com">hello.selah.app@gmail.com</a><a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">Instagram</a></div>
     <div>&copy; 2026 Selah</div>
   </div>
 </footer>
 <script src="config.js"></script>
 <script>
-  var e=(window.SELAH_CONFIG||{}).CONTACT_EMAIL;
-  if(e){document.getElementById('contact').innerHTML='To be removed, or to see what I hold about you, email <a href="mailto:'+e+'">'+e+'</a> or message <a href="https://www.instagram.com/hello.selah.app/" target="_blank" rel="noopener">@hello.selah.app on Instagram</a>, and I&rsquo;ll delete your details.';}
+  (function(){
+    var email=((window.SELAH_CONFIG||{}).CONTACT_EMAIL||'').trim();
+    if(!email) return;
+    var p=document.getElementById('contact');
+    p.textContent='To ask a privacy question, request a copy of your signup details, or ask for deletion, email ';
+    var mail=document.createElement('a');
+    mail.href='mailto:'+email;
+    mail.textContent=email;
+    p.appendChild(mail);
+    p.appendChild(document.createTextNode(' or message '));
+    var ig=document.createElement('a');
+    ig.href='https://www.instagram.com/hello.selah.app/';
+    ig.target='_blank';
+    ig.rel='noopener';
+    ig.textContent='@hello.selah.app on Instagram';
+    p.appendChild(ig);
+    p.appendChild(document.createTextNode('.'));
+  })();
 </script>
 </body>
 </html>

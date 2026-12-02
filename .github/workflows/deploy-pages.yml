@@ -1,0 +1,65 @@
+name: Deploy Selah website to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Stage public website files only
+        run: |
+          mkdir -p _site
+          cp CNAME index.html privacy.html style.css config.js _site/
+          cp -R assets _site/assets
+
+      - name: Verify staged artifact exclusions and required files
+        run: |
+          test -f _site/CNAME
+          test -f _site/index.html
+          test -f _site/privacy.html
+          test -f _site/style.css
+          test -f _site/config.js
+          test -f _site/assets/fonts/inter.ttf
+          test -f _site/assets/fonts/inter-ofl.txt
+          test -f _site/assets/fonts/newsreader.ttf
+          test -f _site/assets/fonts/newsreader-ofl.txt
+          test ! -e _site/README.md
+          test ! -e _site/apps-script
+          test ! -e _site/.git
+          test ! -e _site/.github
+          find _site -type f | sort
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,3 +1,17 @@
+@font-face{
+  font-family:"Inter";
+  src:url("assets/fonts/inter.ttf") format("truetype");
+  font-weight:100 900;
+  font-style:normal;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Newsreader";
+  src:url("assets/fonts/newsreader.ttf") format("truetype");
+  font-weight:200 800;
+  font-style:normal;
+  font-display:swap;
+}
 /*
 VOICE  quiet, reverent, unhurried: a well-made printed Bible, not a tech launch
 IDEA   the page behaves like turning to a passage: things settle into place, then rest
@@ -248,8 +262,19 @@ footer a:hover{color:var(--blue)}
 /* privacy page */
 .doc{max-width:720px;padding:130px 24px 96px;margin:0 auto}
 .doc h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,5vw,58px);line-height:1.05;margin:0 0 20px}
-.doc h2{font-size:28px;margin:40px 0 10px}
+.doc h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.2;margin:44px 0 12px}
+.doc h3{font-size:18px;font-weight:600;margin:24px 0 8px}
 .doc p,.doc li{color:var(--muted)}
+.doc ul{padding-left:20px;margin:10px 0 16px}
+.doc li{margin-bottom:8px}
+.doc .meta{font-size:14px;color:var(--soft);margin:0 0 28px}
+.doc .card-note{background:var(--white);border:1px solid var(--hair);border-radius:18px;padding:18px 20px;margin:20px 0}
+.doc .card-note p{margin:0}
+.doc table{width:100%;border-collapse:collapse;margin:16px 0 24px;background:var(--white);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.doc th,.doc td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--hair);font-size:15px;vertical-align:top}
+.doc th{color:var(--ink);font-weight:600;background:var(--paper-2)}
+.doc td{color:var(--muted)}
+.doc tr:last-child td{border-bottom:0}
 
 @media (max-width:980px){
   .row{grid-template-columns:1fr;gap:20px;padding:44px 32px 0}

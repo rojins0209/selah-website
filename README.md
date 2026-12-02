@@ -1,62 +1,52 @@
 # Selah website (landing page + early access signups)
 
-Plain HTML/CSS, no build step. Upload this folder as it is.
+Plain HTML/CSS/JS, no build step. Upload this folder (excluding `apps-script/` and `README.md` if preferred) to GitHub Pages.
 
 | File | What it is |
 |---|---|
-| `index.html` | The landing page with the early access form |
-| `privacy.html` | Privacy page for the signup form (linked from the form) |
-| `style.css` | All styling (Quiet Ink colours, Newsreader + Inter from Google Fonts) |
-| `config.js` | **The only file you edit**: the signup URL and an optional contact email |
-| `assets/` | Icon, wordmark, real app screenshots, share image |
-| `apps-script/Code.gs` | The script that saves signups into your Google Sheet |
+| `index.html` | The landing page with the early-access form |
+| `privacy.html` | Privacy Policy covering both `Selah: Bible App` (`app.selah`) and `https://selah.rojins.in/` |
+| `style.css` | All styling (Quiet Ink colours, locally hosted Inter + Newsreader variable fonts) |
+| `config.js` | Apps Script `SIGNUP_URL` and owner `CONTACT_EMAIL` (`hello.selah.app@gmail.com`) |
+| `assets/` | Icon, wordmark, app screenshots, share image, and `assets/fonts/` (TTF + OFL 1.1 notices) |
+| `apps-script/Code.gs` | Apps Script handler that writes signups into the private Google Sheet |
 
-## Step 1: connect the form to your Google Sheet (5 minutes)
+## Owner Deployment & Verification Checklist
 
-The sheet already exists in your Drive: **"Selah · Early access signups"**
-https://docs.google.com/spreadsheets/d/1mmCGNdYtU1cAx545M9GxunizC8MJ51H0K2oXCynNBvw/edit
+Do not deploy or publish changes until owner review is complete.
 
-1. Open the sheet → **Extensions → Apps Script**.
-2. Delete what's there, paste everything from `apps-script/Code.gs`, click **Save**.
-3. **Deploy → New deployment** → gear icon → **Web app**.
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-4. Click **Deploy**, allow the permissions (Google will warn it's unverified because it's your own script: Advanced → Go to project).
-5. Copy the **Web app URL** (ends in `/exec`).
-6. Open `config.js` and paste it between the quotes: `SIGNUP_URL: "https://script.google.com/macros/s/…/exec"`.
-7. Optional: put a contact email in `CONTACT_EMAIL` (shown on the privacy page). If empty, the page points people to Instagram.
+1. **Configure Apps Script `SHEET_ID` property:**
+   - Open the **"Selah · Early access signups"** Google Sheet in your private Google Drive account, then open **Extensions → Apps Script** (or the standalone project for `SIGNUP_URL`).
+   - Go to **Project Settings → Script properties** → add property `SHEET_ID` = spreadsheet ID from the sheet URL.
+2. **Restrict Google Sheet access:**
+   - In Google Sheets **Share**, verify access is **Restricted** to your owner Google account only (no "Anyone with the link" access).
+3. **Redeploy Apps Script preserving the existing endpoint:**
+   - Replace script code with `apps-script/Code.gs` and click **Save**.
+   - Use **Deploy → Manage deployments → Edit → New version** (Execute as: **Me**, Who has access: **Anyone**) so the existing `/exec` URL in `config.js` remains unchanged.
+4. **Deploy the website:**
+   - Verify `config.js` has `CONTACT_EMAIL: "hello.selah.app@gmail.com"` and the deployed `SIGNUP_URL`.
+   - Push/upload updated `Resources/06-website` files (excluding `apps-script/` and `README.md` if preferred) to `main` on `rojins0209/selah-website`.
+5. **Enforce HTTPS:**
+   - Confirm DNS `CNAME` `selah` → `rojins0209.github.io`.
+   - In GitHub repo **Settings → Pages**, verify custom domain `selah.rojins.in`, active TLS certificate, and **Enforce HTTPS** checked (and confirm `http://selah.rojins.in/` redirects to `https://selah.rojins.in/`).
+6. **Verify the live privacy policy:**
+   - Load `https://selah.rojins.in/privacy.html` over HTTPS.
+   - Verify `hello.selah.app@gmail.com` is visible, D3 retention table matches approved purposes, and browser DevTools Network tab shows **zero** requests to `fonts.googleapis.com`, `fonts.gstatic.com`, or analytics domains.
+7. **Test successful and unsuccessful signup requests:**
+   - Submit a test signup on `https://selah.rojins.in/#join`: verify HTTP/JSON `{ ok: true }` succeeds, a new row appears in Google Sheets with Column 8 empty, and optional unselected `canon` leaves Column 4 blank.
+   - Test an invalid email or temporarily unreachable/invalid endpoint (in browser DevTools or local test) to confirm the UI shows the error notice rather than `"You're on the list."`.
+8. **Verify actual CORS and redirect behavior:**
+   - In browser DevTools Network tab during form submission, inspect the `POST` to `script.google.com/macros/s/.../exec` and its `302` redirect to `script.googleusercontent.com/...` to confirm the browser receives readable CORS JSON `{ ok: true }` without `mode: 'no-cors'`.
 
-If you ever edit the script, use **Deploy → Manage deployments → Edit → New version**, so the URL stays the same.
+## Retention, Closed Testing & Manual Deletion Procedures
 
-## Step 2: put it on selah.rojins.in
-
-The site is set up for **https://selah.rojins.in** (the `CNAME` file and the share-image links already use it).
-
-**GitHub Pages (recommended, free)**
-1. Create a new repo, e.g. `selah-website`, and upload everything in this folder (`index.html` and `CNAME` at the top level). You can leave out `apps-script/` and `README.md` if you like.
-2. Repo **Settings → Pages** → Source: **Deploy from a branch** → `main` / `(root)` → Save.
-3. Same page → **Custom domain**: `selah.rojins.in` → Save.
-4. Where you manage DNS for rojins.in, add one record:
-   - Type **CNAME**, Name/Host **selah**, Value/Target **rojins0209.github.io** (your GitHub username + `.github.io`)
-5. Wait for DNS (minutes to a few hours), then tick **Enforce HTTPS** in Settings → Pages.
-
-**Netlify (alternative)**
-1. app.netlify.com → **Add new site → Deploy manually** → drag this folder in.
-2. **Domain management → Add a domain** → `selah.rojins.in`.
-3. Add the DNS record Netlify shows: CNAME **selah** → `your-site-name.netlify.app`.
-
-Your main site on rojins.in is not touched: a subdomain is a separate record.
-
-## Step 3: test it
-
-Open the live page, sign up with your own email, and check a new row appears in the sheet. Then put the link in the Instagram bio.
-
-## Later: Google Play closed test
-
-A new personal Play developer account must run a closed test with at least 12 testers opted in for 14 days in a row before it can go to production. In the sheet, filter **Wants to test = Yes**, copy those emails into the closed test's tester list in Play Console, and send them the opt-in link. Aim for 20+ to allow for drop-off.
-
-## Notes
-
-- The "Selah." wordmark image is rendered from the Al Saflers font. Check its licence allows use on a website.
-- Screenshots are real (Matthew 8, light theme). Swap them in `assets/` any time, same file names.
-- No analytics or tracking on the page. If you add some later, update `privacy.html`.
+- **Closed testing:** Filter **Wants to test = Yes** in the Google Sheet and add tester emails to Google Play Console's closed-test tester list.
+- **Purpose-based retention (never delete existing rows automatically):**
+  - **Early-access registration:** Retain until **30 days after Selah's actual public launch** on Google Play.
+  - **Closed-testing registration:** Retain until **30 days after closed testing concludes**.
+  - **Dual participants:** When one purpose finishes before the other, clear only the fields/access for the finished purpose (e.g., clear `Wants to test` / remove from Play Console tester list when testing ends while keeping early-access notice details until 30 days after actual launch, or vice versa).
+  - **Future product communications:** Require separate explicit consent; never reuse early-access or closed-testing lists for unrelated marketing.
+- **Manual deletion request (`hello.selah.app@gmail.com` or `@hello.selah.app`):**
+  1. Locate and delete the requester's row(s) in **"Selah · Early access signups"**.
+  2. If `Wants to test = Yes`, remove their email from the **Google Play Console** closed-test tester list.
+  3. Reply confirming removal (noting platform-managed Google/GitHub logs and device backups remain subject to those platforms' policies).
